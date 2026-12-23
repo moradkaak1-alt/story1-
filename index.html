@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1.0,
+maximum-scale=1.0,
+user-scalable=no">
+<title>حكايتنا - AJ INOX</title>
+<style>
+@import url('https://googleapis.com');
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #4d1422 0%,
+    #2e0a13 100%
+  );
+  color: #ffffff;
+  margin: 0;
+  padding: 22px 16px 50px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.glass-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.11);
+  border-radius: 26px;
+  padding: 28px 20px;
+  margin-bottom: 18px;
+  text-align: center;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.35);
+  backdrop-filter: blur(12px);
+  position: relative;
+}
+
+.top-video-card {
+  padding: 16px;
+}
+
+.video-placeholder {
+  border: 2px dashed rgba(232,140,160,0.45);
+  border-radius: 18px;
+  padding: 30px 15px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.2);
+}
+
+.video-placeholder span {
+  font-size: 34px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.video-player-box {
+  display: none;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #000;
+}
+
+.video-player-box video {
+  width: 100%;
+  display: block;
+  border-radius: 18px;
+}
+
+.video-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.small-pill-btn {
+  background: rgba(255,255,255,0.12);
+  color: #f8d7df;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 7px 14px;
+  border-radius: 50px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.heart-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.en-subtitle {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #d8b2bc;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.main-title {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.editable-field {
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 4px 10px;
+  display: inline-block;
+  outline: 1px dashed rgba(232,140,160,0.45);
+  background: rgba(255,255,255,0.04);
+}
+
+.editable-field:active {
+  background: rgba(255,255,255,0.12);
+}
+
+.couple-names {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f7c6d2;
+  margin-bottom: 10px;
+}
+
+.story-date {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin: 6px 0 12px 0;
+  direction: ltr;
+}
+
+.story-caption {
+  font-size: 15px;
+  color: #e3c4cc;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.section-heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+}
+
+.song-name {
+  font-size: 16px;
+  color: #e3c4cc;
+  margin-bottom: 18px;
+}
+
+.pink-pill-btn {
+  display: inline-block;
+  background: #e88ca0;
+  color: #2b0912;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 800;
+  padding: 13px 38px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-family: 'Cairo', sans-serif;
+}
+
+.helper-hint {
+  display: block;
+  font-size: 12px;
+  color: #bfa0a8;
+  margin-top: 12px;
+}
+
+.photos-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.photo-slot-card {
+  padding: 16px 16px 20px 16px;
+}
+
+.photo-empty-box {
+  border: 2px dashed rgba(232,140,160,0.45);
+  border-radius: 18px;
+  padding: 40px 15px;
+  cursor: pointer;
+  background: rgba(0,0,0,0.18);
+  color: #f7c6d2;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.photo-empty-box span {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.photo-filled-box {
+  position: relative;
+}
+
+.photo-filled-box img {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+  object-fit: cover;
+}
+
+.change-photo-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.photo-love-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f7c6d2;
+  margin: 14px 0 0 0;
+}
+
+.album-controls {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.count-btn {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(232,140,160,0.4);
+  background: rgba(255,255,255,0.07);
+  color: #f7c6d2;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.count-btn.minus-btn {
+  border-color: rgba(255,110,130,0.35);
+  color: #ffb3c1;
+}
+
+.love-letter-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f7c6d2;
+  margin: 0 0 12px 0;
+}
+
+.love-textarea {
+  width: 100%;
+  min-height: 120px;
+  background: rgba(0,0,0,0.25);
+  border: 1px dashed rgba(232,140,160,0.5);
+  border-radius: 16px;
+  padding: 14px;
+  color: #ffffff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  resize: vertical;
+  text-align: center;
+}
+
+.love-textarea::placeholder {
+  color: #bfa0a8;
+}
+
+.save-section {
+  width: 100%;
+  max-width: 440px;
+  margin: 6px 0 24px 0;
+  text-align: center;
+}
+
+.save-main-btn {
+  width: 100%;
+  background: linear-gradient(
+    135deg,
+    #d4af37 0%,
+    #f3e5ab 100%
+  );
+  color: #2b0912;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 50px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.saved-notice {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  background: rgba(76,175,80,0.2);
+  border: 1px solid #81c784;
+  color: #c8e6c9;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand-footer {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #bfa0a8;
+}
+
+.story-share-text {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f7c6d2;
+  margin-bottom: 12px;
+}
+
+.brand-name {
+  color: #d4af37;
+  font-weight: 800;
+  letter-spacing: 3px;
+  font-size: 18px;
+  direction: ltr;
+  display: inline-block;
+  margin-top: 4px;
+}
+
+.insta-link {
+  display: inline-block;
+  margin-top: 12px;
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 50px;
+  box-shadow: 0 4px 15px rgba(220,39,67,0.35);
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: #3d0f1b;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 22px;
+  padding: 24px;
+  width: 100%;
+  max-width: 380px;
+  text-align: right;
+}
+
+.modal-box h3 {
+  margin: 0 0 14px 0;
+  font-size: 18px;
+  color: #f7c6d2;
+}
+
+.modal-box label {
+  display: block;
+  font-size: 13px;
+  color: #d8b2bc;
+  margin-bottom: 6px;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+</style>
+</head>
+<body>
+
+<div class="glass-card top-video-card"
+id="top-video-section">
+<input type="file" id="top-video-input"
+accept="video/*" style="display:none;"
+onchange="loadTopVideo(event)">
+
+<div class="video-placeholder"
+id="video-placeholder"
+onclick="pickTopVideo()">
+<span>🎬</span>
+<div style="font-size:16px;font-weight:700;color:#f7c6d2;">
+اضغط لإضافة فيديو يشتغل أول الصفحة
+</div>
+<div style="font-size:12px;color:#bfa0a8;margin-top:4px;">
+سيعمل الفيديو تلقائياً فور فتح الصفحة
+</div>
+</div>
+
+<div class="video-player-box"
+id="video-player-box">
+<video id="main-video"
+autoplay loop muted playsinline controls>
+</video>
+</div>
+
+<div class="video-actions"
+id="video-controls" style="display:none;">
+<button class="small-pill-btn"
+onclick="pickTopVideo()">
+🔄 تغيير الفيديو
+</button>
+<button class="small-pill-btn"
+style="color:#ff8fa3;"
+onclick="removeTopVideo()">
+🗑️ حذف الفيديو
+</button>
+</div>
+</div>
+
+<div class="glass-card">
+<span class="heart-icon">❤️</span>
+<span class="en-subtitle">OUR STORY</span>
+<h1 class="main-title">حكايتنا</h1>
+
+<div>
+<div class="editable-field couple-names"
+id="names-text"
+onclick="editNames()">
+اضغط لإضافة اسمك واسم شريكك ❤️
+</div>
+</div>
+
+<div>
+<div class="editable-field story-date"
+id="date-text"
+onclick="editDate()">
+18 • 02 • 2025
+</div>
+</div>
+
+<p class="editable-field story-caption"
+id="caption-text"
+onclick="editCaption()">
+من هداك اليوم بلّشت حكاية إلها مكان خاص بقلبي
+</p>
+</div>
+
+<div class="glass-card">
+<h2 class="section-heading">أغنيتنا 🎶</h2>
+
+<div class="editable-field song-name"
+id="song-title-text"
+onclick="openSongModal()">
+اضغط لإضافة اسم الأغنية 🎵
+</div>
+
+<br>
+<a id="youtube-btn"
+href="https://youtube.com"
+target="_blank"
+class="pink-pill-btn">
+شغّلي أغنيتنا
+</a>
+<span class="helper-hint">
+اضغطي لتفتح الأغنية على يوتيوب
+</span>
+
+<div style="margin-top:12px;">
+<button class="small-pill-btn"
+onclick="openSongModal()">
+✏️ تعديل اسم الأغنية ورابط يوتيوب
+</button>
+</div>
+</div>
+
+<input type="file" id="slot-photo-input"
+accept="image/*" style="display:none;"
+onchange="handleSlotPhotoChange(event)">
+
+<div class="photos-container"
+id="albums-container">
+</div>
+
+<div class="album-controls">
+<button class="count-btn"
+onclick="addAlbumSlot()">
+<span style="font-size:20px;">➕</span>
+إضافة ألبوم صورة
+</button>
+<button class="count-btn minus-btn"
+onclick="removeAlbumSlot()">
+<span style="font-size:20px;">➖</span>
+تنقيص صورة
+</button>
+</div>
+
+<div class="glass-card" id="love-letter-card">
+<h3 class="love-letter-title">
+رسالة من القلب إلى شريكك 💌
+</h3>
+<textarea id="love-letter-input"
+class="love-textarea"
+placeholder="اكتب هنا رسالة حلوة أو ذكرى بتحب تقولها لشريك حياتك... ❤️">
+</textarea>
+</div>
+
+<div class="save-section">
+<button class="save-main-btn"
+onclick="saveMemory()">
+حفظ التعديلات ❤️
+</button>
+<div class="saved-notice" id="saved-notice">
+✅ تم حفظ التعديلات بنجاح! يمكنك التعديل في أي وقت
+</div>
+</div>
+
+<div class="brand-footer">
+<div class="story-share-text">
+شاركونا لحظاتكم عبر الستوري وتاغولنا ❤️
+</div>
+<div>صُنع بكل حب بواسطة</div>
+<div class="brand-name">AJ INOX</div>
+<br>
+<a href="https://instagram.com"
+onclick="openInstagramApp(event)"
+class="insta-link">
+تابعونا وتاغولنا على إنستغرام (@atef_jned_inox) 📸
+</a>
+</div>
+
+<div class="modal-overlay" id="song-modal">
+<div class="modal-box">
+<h3>تعديل الأغنية</h3>
+<label>اسم الأغنية والفنان:</label>
+<input type="text" id="input-song-name"
+placeholder="مثال: فوتي بعلاقة — حسام جنيد">
+<label>رابط الأغنية على يوتيوب:</label>
+<input type="url" id="input-song-url"
+placeholder="https://youtube.com..."
+dir="ltr">
+<div class="modal-actions">
+<button class="small-pill-btn"
+onclick="closeSongModal()">
+إلغاء
+</button>
+<button class="pink-pill-btn"
+style="padding:8px 24px;font-size:14px;"
+onclick="saveSongDetails()">
+حفظ
+</button>
+</div>
+</div>
+</div>
+
+<script>
+let currentEditingSlot = null;
+let hasVideo = false;
+
+let albums = [
+  { img: null, caption: "أنا بحبك ❤️" },
+  { img: null, caption: "أنا بحبك ❤️" },
+  { img: null, caption: "أنا بحبك ❤️" }
+];
+
+function openInstagramApp(e) {
+  e.preventDefault();
+  const webUrl = "https://instagram.com";
+  const appUrl = "instagram://user?username=atef_jned_inox";
+  
+  window.location.href = appUrl;
+  setTimeout(function() {
+    window.top.location.href = webUrl;
+  }, 600);
+}
+
+const DB_NAME = "AJInoxMemoryDB";
+const STORE_NAME = "memoryStore";
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveToDB(data) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readwrite");
+    tx.objectStore(STORE_NAME).put(data, "savedMemory");
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function loadFromDB() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const req = tx.objectStore(STORE_NAME).get("savedMemory");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function fileToDataURL(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => resolve(e.target.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderAlbums() {
+  const box = document.getElementById("albums-container");
+  box.innerHTML = "";
+  albums.forEach((album, i) => {
+    const card = document.createElement("div");
+    card.className = "glass-card photo-slot-card";
+    if (!album.img) {
+      card.innerHTML = `
+        <div class="photo-empty-box"
+        onclick="triggerSlotUpload(${i})">
+          <span>🖼️</span>
+          <div>اضغط لإضافة الصورة رقم (${i + 1})</div>
+        </div>
+        <p class="editable-field photo-love-text"
+        onclick="editAlbumCaption(${i})">
+          ${album.caption}
+        </p>`;
+    } else {
+      card.innerHTML = `
+        <div class="photo-filled-box">
+          <span class="change-photo-badge"
+          onclick="triggerSlotUpload(${i})">
+            تغيير الصورة
+          </span>
+          <img src="${album.img}" alt="ذكرى">
+        </div>
+        <p class="editable-field photo-love-text"
+        onclick="editAlbumCaption(${i})">
+          ${album.caption}
+        </p>`;
+    }
+    box.appendChild(card);
+  });
+}
+
+function triggerSlotUpload(i) {
+  currentEditingSlot = i;
+  document.getElementById("slot-photo-input").click();
+}
+
+async function handleSlotPhotoChange(e) {
+  const file = e.target.files[0];
+  if (file && currentEditingSlot !== null) {
+    albums[currentEditingSlot].img =
+      await fileToDataURL(file);
+    renderAlbums();
+  }
+  e.target.value = "";
+}
+
+function addAlbumSlot() {
+  albums.push({ img: null, caption: "أنا بحبك ❤️" });
+  renderAlbums();
+}
+
+function removeAlbumSlot() {
+  if (albums.length > 1) {
+    albums.pop();
+    renderAlbums();
+  } else {
+    alert("يجب أن يبقى ألبوم واحد على الأقل.");
+  }
+}
+
+function editAlbumCaption(i) {
+  const val = prompt(
+    "عدّل العبارة تحت الصورة:",
+    albums[i].caption
+  );
+  if (val && val.trim() !== "") {
+    albums[i].caption = val.trim();
+    renderAlbums();
+  }
+}
+
+function pickTopVideo() {
+  document.getElementById("top-video-input").click();
+}
+
+async function loadTopVideo(e) {
+  const file = e.target.files[0];
+  if (file) {
+    const vData = await fileToDataURL(file);
+    const vEl = document.getElementById("main-video");
+    vEl.src = vData;
+    hasVideo = true;
+    document.getElementById("video-placeholder").style.display = "none";
+    document.getElementById("video-player-box").style.display = "block";
+    document.getElementById("video-controls").style.display = "flex";
+    vEl.play().catch(() => {});
+  }
+  e.target.value = "";
+}
+
+function removeTopVideo() {
+  const vEl = document.getElementById("main-video");
+  vEl.pause();
+  vEl.src = "";
+  hasVideo = false;
+  document.getElementById("video-player-box").style.display = "none";
+  document.getElementById("video-controls").style.display = "none";
+  document.getElementById("video-placeholder").style.display = "block";
+}
+
+function editNames() {
+  editText("names-text", "أدخل اسمك واسم شريكك");
+}
+
+function editDate() {
+  editText("date-text", "أدخل التاريخ (مثال: 18 • 02 • 2025)");
+}
+
+function editCaption() {
+  editText("caption-text", "عدّل العبارة كما تحب");
+}
+
+function editText(id, msg) {
+  const el = document.getElementById(id);
+  const cur = el.innerText.trim();
+  const def = cur.includes("اضغط لإضافة") ? "" : cur;
+  const val = prompt(msg, def);
+  if (val && val.trim() !== "") {
+    el.innerText = val.trim();
+  }
+}
+
+function openSongModal() {
+  const curName =
+    document.getElementById("song-title-text").innerText;
+  document.getElementById("input-song-name").value =
+    curName.includes("اضغط لإضافة") ? "" : curName;
+  const curUrl =
+    document.getElementById("youtube-btn").getAttribute("href");
+  document.getElementById("input-song-url").value =
+    curUrl === "https://youtube.com" ? "" : curUrl;
+  document.getElementById("song-modal").style.display = "flex";
+}
+
+function closeSongModal() {
+  document.getElementById("song-modal").style.display = "none";
+}
+
+function saveSongDetails() {
+  const name =
+    document.getElementById("input-song-name").value.trim();
+  const url =
+    document.getElementById("input-song-url").value.trim();
+  if (name) {
+    document.getElementById("song-title-text").innerText = name;
+  }
+  if (url) {
+    document.getElementById("youtube-btn").href = url;
+  }
+  closeSongModal();
+}
+
+async function saveMemory() {
+  const letter =
+    document.getElementById("love-letter-input").value.trim();
+
+  const state = {
+    names: document.getElementById("names-text").innerText,
+    date: document.getElementById("date-text").innerText,
+    caption: document.getElementById("caption-text").innerText,
+    songTitle: document.getElementById("song-title-text").innerText,
+    songUrl: document.getElementById("youtube-btn").getAttribute("href"),
+    videoSrc: hasVideo ? document.getElementById("main-video").src : "",
+    loveLetter: letter,
+    albums: albums
+  };
+
+  try {
+    await saveToDB(state);
+  } catch (e) {}
+
+  const notice = document.getElementById("saved-notice");
+  notice.style.display = "block";
+  setTimeout(() => {
+    notice.style.display = "none";
+  }, 3500);
+}
+
+window.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const saved = await loadFromDB();
+    if (saved) {
+      document.getElementById("names-text").innerText = saved.names;
+      document.getElementById("date-text").innerText = saved.date;
+      document.getElementById("caption-text").innerText = saved.caption;
+      document.getElementById("song-title-text").innerText = saved.songTitle;
+      document.getElementById("youtube-btn").href = saved.songUrl;
+      albums = saved.albums || albums;
+
+      if (saved.loveLetter) {
+        document.getElementById("love-letter-input").value = saved.loveLetter;
+      }
+
+      if (saved.videoSrc) {
+        hasVideo = true;
+        const vEl = document.getElementById("main-video");
+        vEl.src = saved.videoSrc;
+        document.getElementById("video-placeholder").style.display = "none";
+        document.getElementById("video-player-box").style.display = "block";
+        document.getElementById("video-controls").style.display = "flex";
+        vEl.play().catch(() => {});
+      }
+    }
+  } catch (e) {}
+  renderAlbums();
+});
+</script>
+</body>
+</html>
